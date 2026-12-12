@@ -254,7 +254,7 @@ checkout_libpng = true\
         env_append("CPPFLAGS", "-ffp-contract=off", " ")
     if do_patches:
         if compiler is Compiler.gcc:
-            if int(os.environ.get("OUTDATED_GCC", 0)):  # GCC < 14
+            if int(os.environ.get("LEGACY_GCC", 0)):  # GCC < 14
                 git_apply_patch(PatchDir/"fix_cstd.patch", cwd=PDFIUM_DIR_build)
         elif compiler is Compiler.clang:
             if clang_ver < 24 or is_pyodide:
