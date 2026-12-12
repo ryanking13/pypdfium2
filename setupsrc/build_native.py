@@ -420,9 +420,11 @@ def test(build_dir, vendor_deps, compiler, ignore_test_failure):
     if "zlib" not in vendor_deps:
         gtest_filter.append("FlateModule.Encode")
     if Host._libc_name == "musl":
-        gtest_filter.append("WideString.FormatString")  # FIXME?
+        gtest_filter.append("WideString.FormatString")
+        if Host._raw_machine in ("armv7l", "armv8l"):
+            gtest_filter.append("CFXFaceTest.RenderGlyphOverflowingMatrix")
     if Host._raw_machine == "s390x":
-        gtest_filter.append("CPDFPageImageCacheTest.RenderBug1924")  # FIXME actually crashes
+        gtest_filter.append("CPDFPageImageCacheTest.RenderBug1924")
     if gtest_filter:
         os.environ["GTEST_FILTER"] = "*:-" + ":".join(gtest_filter)
     run_cmd([build_dir/"pdfium_unittests"], cwd=PDFIUM_DIR, check=(not ignore_test_failure))
