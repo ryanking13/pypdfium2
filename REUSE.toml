@@ -136,7 +136,7 @@ See https://github.com/pyodide/pyodide/discussions/6426
 
 [[annotations]]
 path = [
-    "patches/clang_22_compat.patch",
+    "patches/clang_bw_compat.patch",
     "patches/android_native.patch",
     "patches/no_libclang_rt.patch",
     "patches/gcc_toolchain.patch",

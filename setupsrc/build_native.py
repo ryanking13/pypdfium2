@@ -253,11 +253,9 @@ checkout_libpng = true\
         # > Extra flags to be appended when compiling both C and C++ files. "CPP" stands for "C PreProcessor" in this context, although it can be used for non-preprocessor flags as well. Not to be confused with "CXX" (which follows).
         env_append("CPPFLAGS", "-ffp-contract=off", " ")
     if do_patches:
-        if compiler is Compiler.gcc:
-            git_apply_patch(PatchDir/"fix_c_std.patch", cwd=PDFIUM_DIR_build)
-        elif compiler is Compiler.clang:
+        if compiler is Compiler.clang:
             if clang_ver < 24 or is_pyodide:
-                git_apply_patch(PatchDir/"clang_22_compat.patch", cwd=PDFIUM_DIR_build)
+                git_apply_patch(PatchDir/"clang_bw_compat.patch", cwd=PDFIUM_DIR_build)
             if "libc++" not in vendor_deps:
                 # historically, https://crbug.com/410883044
                 autopatch(
@@ -319,7 +317,9 @@ checkout_libpng = true\
         df.fetch("freetype", PDFIUM_3RDPARTY/"freetype"/"src")
     if "libjpeg" in vendor_deps:
         df.fetch("jpeg_turbo", PDFIUM_3RDPARTY/"libjpeg_turbo")
-        df.fetch("nasm_source", PDFIUM_3RDPARTY/"nasm")
+        do_patches = df.fetch("nasm_source", PDFIUM_3RDPARTY/"nasm")
+        if do_patches:
+            git_apply_patch(PatchDir/"nasm_stdbool.patch", cwd=PDFIUM_3RDPARTY/"nasm")
     if "libpng" in vendor_deps:
         df.fetch("libpng", PDFIUM_3RDPARTY/"libpng")
     if "zlib" in vendor_deps:
@@ -497,9 +497,9 @@ See the notes in pypdfium2's README.md for more information.
 Note that pdfium is picky about the GN version, and requires newer GN than what stable distributions usually provide. Outdated GN may fail with the most obscure errors.
 We suggest that you `pip install --group gn` which will install an appropriate version of gn-dist from PyPI. gn-dist is also maintained by the pypdfium2 authors.
 
-Likewise, clang users should note that pdfium expects a very recent version of clang.
+Likewise, clang users should note that pdfium may expect quite a recent version of clang.
 Upstream do not aim for compatibility with clang older than the version they currently use.
-pypdfium2 patches pdfium for compatibility with clang 22. For versions older than that, --clang-as-gcc mode is implicitly enabled.
+We patch for compatibility with the manylinux clang images. For versions older than that, --clang-as-gcc mode is implicitly enabled.
 
 In GCC build mode, the usual environment variables are respected: CC, CXX, CFLAGS, CPPFLAGS, CXXFLAGS, LDFLAGS. Also, a TOOLPREFIX can be set for ar/nm/readelf.
 In clang mode, --clang-path lets you choose the clang build used, but flags are not honored yet.

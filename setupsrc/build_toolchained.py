@@ -136,7 +136,7 @@ def patch_pdfium(build_ver, target_cpu, target_os, patch_clang):
         if (PORTABLE_MODE and patch_clang) or is_mips:
             git_apply_patch(PatchDir/"no_libclang_rt.patch", PDFiumDir_build)
         if PORTABLE_MODE and patch_clang:
-            git_apply_patch(PatchDir/"clang_22_compat.patch", PDFiumDir_build)
+            git_apply_patch(PatchDir/"clang_bw_compat.patch", PDFiumDir_build)
 
 
 def _get_tool(name):
