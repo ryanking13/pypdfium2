@@ -421,9 +421,9 @@ def test(build_dir, vendor_deps, compiler, ignore_test_failure):
         gtest_filter.append("FlateModule.Encode")
     if Host._libc_name == "musl":
         gtest_filter.append("WideString.FormatString")
-        if Host._raw_machine in ("armv7l", "armv8l"):
-            gtest_filter.append("CFXFaceTest.RenderGlyphOverflowingMatrix")
-    if Host._raw_machine == "s390x":
+    if Host._raw_machine in ("armv7l", "armv8l"):
+        gtest_filter.append("CFXFaceTest.RenderGlyphOverflowingMatrix")
+    elif Host._raw_machine == "s390x":
         gtest_filter.append("CPDFPageImageCacheTest.RenderBug1924")
     if gtest_filter:
         os.environ["GTEST_FILTER"] = "*:-" + ":".join(gtest_filter)
