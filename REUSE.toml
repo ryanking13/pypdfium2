@@ -142,6 +142,7 @@ path = [
     "patches/gcc_toolchain.patch",
     "patches/win/arm64_native.patch",
     "patches/nasm_stdbool.patch",
+    "patches/fix_cstd.patch",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 geisserml <geisserml@gmail.com>"
