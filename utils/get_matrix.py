@@ -181,6 +181,13 @@ def write_info(args):
     write_json(args.strategy_file, {"strategies": strategies, "n_targets": n_targets})
 
 
+def _resolve_globs(given, all_names):
+    for pat in given:
+        if "*" in pat:
+            yield from fnmatch.filter(all_names, pat)
+        else:
+            yield pat
+
 def parse_args(argv, all_targets):
     
     targets_help = "\n".join(
@@ -245,13 +252,8 @@ See targets.json for canonical configuration, or below for available targets per
     
     all_selected = []
     for strategy in STRATEGIES:
-        all_for_strategy = tuple(all_targets[strategy].keys())
-        selected = []
-        for pat in getattr(args, strategy):
-            if "*" in pat:
-                selected.extend(fnmatch.filter(all_for_strategy, pat))
-            else:
-                selected.append(pat)
+        selected = getattr(args, strategy)
+        selected = tuple(_resolve_globs(selected, tuple(all_targets[strategy].keys())))
         setattr(args, strategy, selected)
         assert len(selected) == len(set(selected)), f"Duplicate labels within {strategy.upper()} strategy"
         all_selected.extend(selected)
