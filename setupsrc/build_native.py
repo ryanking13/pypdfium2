@@ -255,10 +255,10 @@ checkout_libpng = true\
     if do_patches:
         if compiler is Compiler.gcc:
             if int(os.environ.get("LEGACY_GCC", 0)):  # GCC < 14
-                git_apply_patch(PatchDir/"fix_cstd.patch", cwd=PDFIUM_DIR_build)
+                git_apply_patch(PatchDir/"legacy_gcc.patch", cwd=PDFIUM_DIR_build)
         elif compiler is Compiler.clang:
             if clang_ver < 24 or is_pyodide:
-                git_apply_patch(PatchDir/"clang_bw_compat.patch", cwd=PDFIUM_DIR_build)
+                git_apply_patch(PatchDir/"legacy_clang.patch", cwd=PDFIUM_DIR_build)
             if "libc++" not in vendor_deps:
                 # historically, https://crbug.com/410883044
                 autopatch(

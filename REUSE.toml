@@ -135,13 +135,13 @@ See https://github.com/pyodide/pyodide/discussions/6426
 
 [[annotations]]
 path = [
-    "patches/clang_bw_compat.patch",
+    "patches/legacy_clang.patch",
     "patches/android_native.patch",
     "patches/no_libclang_rt.patch",
     "patches/gcc_toolchain.patch",
     "patches/win/arm64_native.patch",
     "patches/nasm_stdbool.patch",
-    "patches/fix_cstd.patch",
+    "patches/legacy_gcc.patch",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 geisserml <geisserml@gmail.com>"
