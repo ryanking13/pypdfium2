@@ -184,7 +184,9 @@ def write_info(args):
 def _resolve_globs(given, all_names):
     for pat in given:
         if "*" in pat:
-            yield from fnmatch.filter(all_names, pat)
+            matches = fnmatch.filter(all_names, pat)
+            assert matches, f"pattern {pat!r} did not match any targets"
+            yield from matches
         else:
             yield pat
 
