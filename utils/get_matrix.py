@@ -6,6 +6,7 @@
 import sys
 import json
 import shlex
+import fnmatch
 import argparse
 from pathlib import Path
 from collections import namedtuple
@@ -199,7 +200,7 @@ See targets.json for canonical configuration, or below for available targets per
     )
     parser.add_argument(
         "--pbin", nargs="*", default=[],
-        help = "PBIN (pdfium-binaries) targets to build. Either a sequence of platform IDs as seen above, or 'all'.",
+        help = "PBIN (pdfium-binaries) targets to build. May include glob expressions.",
     )
     parser.add_argument(
         "--sbuild", nargs="*", default=[],
@@ -244,11 +245,15 @@ See targets.json for canonical configuration, or below for available targets per
     
     all_selected = []
     for strategy in STRATEGIES:
-        selected = getattr(args, strategy)
+        all_for_strategy = tuple(all_targets[strategy].keys())
+        selected = []
+        for pat in getattr(args, strategy):
+            if "*" in pat:
+                selected.extend(fnmatch.filter(all_for_strategy, pat))
+            else:
+                selected.append(pat)
+        setattr(args, strategy, selected)
         assert len(selected) == len(set(selected)), f"Duplicate labels within {strategy.upper()} strategy"
-        if selected == ["all"]:
-            selected = list(all_targets[strategy].keys())
-            setattr(args, strategy, selected)
         all_selected.extend(selected)
     
     assert all_selected, "At least one target must be given."
