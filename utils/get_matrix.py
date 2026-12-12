@@ -256,8 +256,8 @@ See targets.json for canonical configuration, or below for available targets per
     for strategy in STRATEGIES:
         selected = getattr(args, strategy)
         selected = tuple(_resolve_globs(selected, tuple(all_targets[strategy].keys())))
-        setattr(args, strategy, selected)
         assert len(selected) == len(set(selected)), f"Duplicate labels within {strategy.upper()} strategy"
+        setattr(args, strategy, selected)
         all_selected.extend(selected)
     
     assert all_selected, "At least one target must be given."
