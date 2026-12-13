@@ -74,6 +74,7 @@ jobs:
         id: get_matrix
         run: |
           mkdir release_info/
+          # alternatively maybe `set -f` might suffice
           read -ra PBIN_TARGETS <<< "$PBIN_TARGETS_STR"
           read -ra SBUILD_TARGETS <<< "$SBUILD_TARGETS_STR"
           read -ra CIBW_TARGETS <<< "$CIBW_TARGETS_STR"
