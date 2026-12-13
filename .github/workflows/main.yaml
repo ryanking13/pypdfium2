@@ -74,10 +74,10 @@ jobs:
         id: get_matrix
         run: |
           mkdir release_info/
-          # alternatively maybe `set -f` might suffice
           read -ra PBIN_TARGETS <<< "$PBIN_TARGETS_STR"
           read -ra SBUILD_TARGETS <<< "$SBUILD_TARGETS_STR"
           read -ra CIBW_TARGETS <<< "$CIBW_TARGETS_STR"
+          set -f  # disable glob expansion too to be on the safe side
           python3 utils/get_matrix.py $PROFILE_OPT $PYVERS_OPT $DUPLICATES_OPT --pbin "${PBIN_TARGETS[@]}" --sbuild "${SBUILD_TARGETS[@]}" --cibw "${CIBW_TARGETS[@]}" --reveal --strategy-file release_info/strategy.json > release_info/matrix.txt
           cat release_info/matrix.txt >> "$GITHUB_OUTPUT"
         env:
