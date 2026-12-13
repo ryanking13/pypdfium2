@@ -64,7 +64,6 @@ DefaultConfig = {
     "pdf_use_partition_alloc": False,
     "use_sysroot": False,
     "use_cxx23": False,
-    #"enable_rust": True,
 }
 
 
