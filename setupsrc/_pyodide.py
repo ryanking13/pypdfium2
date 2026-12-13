@@ -27,6 +27,7 @@ def configure(config, compiler):
         "target_cpu": "wasm",
         "pdf_is_complete_lib": True,
         "emscripten_path": os.environ["PYODIDE_EMSCRIPTEN_DIR"],
+        "pdf_enable_fontations": True,
     })
     env_prepend("CFLAGS", f"{os.environ['CFLAGS_BASE']} -I{os.environ['PYTHONINCLUDE']} -O2", " ")
     env_prepend("CXXFLAGS", f"{os.environ['CFLAGS_BASE']} -O2", " ")
