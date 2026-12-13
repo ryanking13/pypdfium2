@@ -27,15 +27,12 @@ def configure(config, compiler):
         "target_cpu": "wasm",
         "pdf_is_complete_lib": True,
         "emscripten_path": os.environ["PYODIDE_EMSCRIPTEN_DIR"],
-        "pdf_enable_fontations": True,
     })
     env_prepend("CFLAGS", f"{os.environ['CFLAGS_BASE']} -I{os.environ['PYTHONINCLUDE']} -O2", " ")
     env_prepend("CXXFLAGS", f"{os.environ['CFLAGS_BASE']} -O2", " ")
     env_prepend("LDFLAGS", f"{os.environ['LDFLAGS_BASE']} -sSIDE_MODULE=1 -O2", " ")
     env_prepend("CPPFLAGS", "-Wno-unknown-warning-option -Wno-deprecated-pragma", " ")
-    if compiler is Compiler.clang:
-        config["use_sized_deallocation"] = True
-    elif compiler is Compiler.gcc:
+    if compiler is Compiler.gcc:
         # use the default //build/toolchain/wasm/BUILD.gn toolchain even if base mode is gcc
         # (comment this out if you want to use our plain gcc toolchain)
         del config["custom_toolchain"], config["host_toolchain"]
